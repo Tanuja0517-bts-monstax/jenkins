@@ -15,13 +15,17 @@ import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeSuite;
+import org.testng.annotations.Test;
 
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.Status;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 
 import WD_JavaUtility.JavaUtility;
+import genericUtilities.ListenerImplementation;
 import genericUtilities.ReadingDataFromPropertiesFile;
+import genericUtilities.ThreadLocalClass;
 
 public class BaseTest {
 	public WebDriver driver=null;
@@ -30,30 +34,31 @@ public class BaseTest {
 	
 	@BeforeSuite(groups = {"Smoke","Regression"})
 	public void itsBeforeSuite() {
-		Reporter.log("Before Suite Started",true);
+		//ListenerImplementation.test.log(Status.INFO,"Before Suite Started");
 	}
 	
 	@BeforeClass(groups = {"Smoke","Regression"})
 	public void itsBeforeClass() {
-		Reporter.log("Before Class Started",true);
+		//ListenerImplementation.test.log(Status.INFO,"Before Class Started");
 	}
 	
 	@BeforeMethod(groups = {"Smoke","Regression"})
 	public void itsBeforeMethod() throws Exception {
-		Reporter.log("Before Method Started",true);
+		//ListenerImplementation.test.log(Status.INFO,"Before Method Started");
 		driver=new ChromeDriver();
 		driver.manage().window().maximize();
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-		driver.get(read.readDataFromFile("url"));
-		driver.findElement(By.name("user_name")).sendKeys(read.readDataFromFile("user1"));
-		driver.findElement(By.name("user_password")).sendKeys(read.readDataFromFile("pwd1"));
-		driver.findElement(By.id("submitButton")).click();
+		driver.get("https://demowebshop.tricentis.com/login");
+		driver.findElement(By.id("Email")).sendKeys("sonawaletanuja55@gmail.com");
+		driver.findElement(By.id("Password")).sendKeys("Tanuja@0803");
+		driver.findElement(By.xpath("//input[@value='Log in']")).click();
 		sdriver=driver;
+		ThreadLocalClass.setWebDriver(sdriver);
 	}
 	
 	@AfterMethod(groups = {"Smoke","Regression"})
 	public void itsAfterMethod() throws InterruptedException {
-		Reporter.log("After Method Started",true);
+		ListenerImplementation.test.log(Status.INFO,"After Method Started");
 		WebElement ele=driver.findElement(By.xpath("//img[@src='themes/softed/images/user.PNG']"));
 		Actions act=new Actions(driver);
 		act.moveToElement(ele).perform();
@@ -64,12 +69,12 @@ public class BaseTest {
 	
 	@AfterClass(groups = {"Smoke","Regression"})
 	public void itsAfterClass() {
-		Reporter.log("After Class Started",true);
+		ListenerImplementation.test.log(Status.INFO,"After Class Started");
 		driver.quit();
 	}
 	
 	@AfterSuite(groups = {"Smoke","Regression"})
 	public void itsAfterSuite() {
-		Reporter.log("After Suite Started",true);
+		ListenerImplementation.test.log(Status.INFO,"After Suite Started");
 	}
 }

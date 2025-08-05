@@ -9,15 +9,19 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.usermodel.WorkbookFactory;
 
-public class ReadingDataFromExcelFile {
+public class Reading_WritingDataFrom_ToExcelFile {
 	public Workbook wb;
 	Sheet sh;
 	FileInputStream fis;
-	public String readingDataFromExcelFile(String sheetName,int row,int cell) throws EncryptedDocumentException, IOException {
+	
+	public void makeExcelSheetInReadMood(String sheetName) throws Exception {
 		fis=new FileInputStream("./src/test/resources/TestData.xlsx");
 		wb=WorkbookFactory.create(fis);
 		sh=wb.getSheet(sheetName);
-		return sh.getRow(row).getCell(cell).toString();
+	}
+	
+	public String readingDataFromExcelFile(int row,int cell) throws EncryptedDocumentException, IOException {
+		return sh.getRow(row).getCell(cell).getStringCellValue();
 		
 		
 	}
@@ -27,7 +31,7 @@ public class ReadingDataFromExcelFile {
 	}
 	
 	public int getTotalNumberOfColumns() {
-		return sh.getRow(1).getPhysicalNumberOfCells();
+		return sh.getRow(0).getPhysicalNumberOfCells();
 	}
 	
 	public void writeDataInSheet(String sheet, String data,int row,int cell) throws Exception {

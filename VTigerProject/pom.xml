@@ -1,130 +1,161 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-  <modelVersion>4.0.0</modelVersion>
-  <groupId>Projects</groupId>
-  <artifactId>VTigerProject</artifactId>
-  <version>0.0.1-SNAPSHOT</version>
-   <profiles>
-  		<profile>
-  			<id>RT</id>
-            <build>
-         		<plugins>
-         			<plugin>
-         				<groupId>org.apache.maven.plugins</groupId>
-          				<artifactId>maven-surefire-plugin</artifactId>
-          				<configuration>
-                            <suiteXmlFiles>      
-      							 <suiteXmlFile>regressionSuite.xml</suiteXmlFile>                  
-                            </suiteXmlFiles>
-                        </configuration>
-         			</plugin>
-         		</plugins>
-            </build>
-        </profile>
-        
-        <profile>
-  			<id>ST</id>
-            <build>
-         		<plugins>
-         			<plugin>
-         				<groupId>org.apache.maven.plugins</groupId>
-          				<artifactId>maven-surefire-plugin</artifactId>
-          				<configuration>
-                            <suiteXmlFiles>      
-      							 <suiteXmlFile>smokeSuite.xml</suiteXmlFile>                  
-                            </suiteXmlFiles>
-                        </configuration>
-         			</plugin>
-         		</plugins>
-            </build>
-        </profile>
-        
-        <profile>
-  			<id>RRT</id>
-            <build>
-         		<plugins>
-         			<plugin>
-         				<groupId>org.apache.maven.plugins</groupId>
-          				<artifactId>maven-surefire-plugin</artifactId>
-          				<configuration>
-                            <suiteXmlFiles>      
-      							 <suiteXmlFile>ReginalRegressionTesting.xml</suiteXmlFile>                  
-                            </suiteXmlFiles>
-                        </configuration>
-         			</plugin>
-         		</plugins>
-            </build>
-        </profile>
-  </profiles>
-  <dependencies>
-  	<dependency>
-    	<groupId>org.seleniumhq.selenium</groupId>
-    	<artifactId>selenium-java</artifactId>
-    	<version>4.18.1</version>
-	</dependency>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>Projects</groupId>
+	<artifactId>VTigerProject</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<profiles>
+		<profile>
+			<id>RT</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-surefire-plugin</artifactId>
+						<configuration>
+							<suiteXmlFiles>
+								<suiteXmlFile>regressionSuite.xml</suiteXmlFile>
+							</suiteXmlFiles>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
 
-	<dependency>
-    	<groupId>org.testng</groupId>
-    	<artifactId>testng</artifactId>
-    	<version>7.7.1</version>
-	</dependency>
-	
-	<dependency>
-    	<groupId>org.projectlombok</groupId>
-    	<artifactId>lombok</artifactId>
-    	<version>1.18.28</version>
-    	<scope>provided</scope>
-	</dependency>
+		<profile>
+			<id>ST</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-surefire-plugin</artifactId>
+						<configuration>
+							<suiteXmlFiles>
+								<suiteXmlFile>smokeSuite.xml</suiteXmlFile>
+							</suiteXmlFiles>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
 
+		<profile>
+			<id>RRT</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-surefire-plugin</artifactId>
+						<configuration>
+							<suiteXmlFiles>
+								<suiteXmlFile>ReginalRegressionTesting.xml</suiteXmlFile>
+							</suiteXmlFiles>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+		
+		<profile>
+			<id>FailedTS</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-surefire-plugin</artifactId>
+						<configuration>
+							<suiteXmlFiles>
+								<suiteXmlFile>testng-failed.xml</suiteXmlFile>
+							</suiteXmlFiles>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+	</profiles>
+	<dependencies>
+		<dependency>
+			<groupId>org.seleniumhq.selenium</groupId>
+			<artifactId>selenium-java</artifactId>
+			<version>4.18.1</version>
+		</dependency>
 
-	<dependency>
-    	<groupId>commons-io</groupId>
-    	<artifactId>commons-io</artifactId>
-    	<version>2.15.1</version>
-	</dependency>
+		<dependency>
+			<groupId>org.testng</groupId>
+			<artifactId>testng</artifactId>
+			<version>7.7.1</version>
+		</dependency>
 
-	<dependency>
-    	<groupId>org.apache.poi</groupId>
-    	<artifactId>poi</artifactId>
-    	<version>5.2.3</version>
-	</dependency>
-	
-	<dependency>
+		<dependency>
+			<groupId>commons-io</groupId>
+			<artifactId>commons-io</artifactId>
+			<version>2.15.1</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi</artifactId>
+			<version>5.2.3</version>
+		</dependency>
+
+		<dependency>
 			<groupId>org.apache.poi</groupId>
 			<artifactId>poi-ooxml</artifactId>
 			<version>5.2.3</version>
-	</dependency>
+		</dependency>
 
-	<dependency>
-    	<groupId>com.mysql</groupId>
-    	<artifactId>mysql-connector-j</artifactId>
-    	<version>8.0.33</version>
-	</dependency>
-	
-	<dependency>
-    	<groupId>tech.grasshopper</groupId>
-    	<artifactId>extent-pdf-report</artifactId>
-    	<version>2.12.0</version>
-	</dependency>
+		<dependency>
+			<groupId>com.mysql</groupId>
+			<artifactId>mysql-connector-j</artifactId>
+			<version>8.0.33</version>
+		</dependency>
 
-	<dependency>
-    	<groupId>tech.grasshopper</groupId>
-    	<artifactId>extent-excel-report</artifactId>
-    	<version>1.3.0</version>
-	</dependency>
+		<dependency>
+			<groupId>tech.grasshopper</groupId>
+			<artifactId>extent-pdf-report</artifactId>
+			<version>2.12.0</version>
+		</dependency>
 
-	<dependency>
-    	<groupId>org.projectlombok</groupId>
-    	<artifactId>lombok</artifactId>
-    	<version>1.18.24</version>
-    	<scope>provided</scope>
-	</dependency>
+		<dependency>
+			<groupId>tech.grasshopper</groupId>
+			<artifactId>extent-excel-report</artifactId>
+			<version>1.3.0</version>
+		</dependency>
 
-	<dependency>
-    	<groupId>com.googlecode.json-simple</groupId>
-    	<artifactId>json-simple</artifactId>
-    	<version>1.1.1</version>
-	</dependency>
 
-  </dependencies>
-  
+		<dependency>
+			<groupId>com.googlecode.json-simple</groupId>
+			<artifactId>json-simple</artifactId>
+			<version>1.1.1</version>
+		</dependency>
+
+
+		<dependency>
+			<groupId>org.apache.maven.plugin-tools</groupId>
+			<artifactId>maven-plugin-annotations</artifactId>
+			<version>3.9.0</version>
+		</dependency>
+
+
+		<dependency>
+			<groupId>org.apache.maven.plugins</groupId>
+			<artifactId>maven-compiler-plugin</artifactId>
+			<version>3.13.0</version>
+		</dependency>
+
+
+		<dependency>
+			<groupId>org.twdata.maven</groupId>
+			<artifactId>mojo-executor</artifactId>
+			<version>2.4.0</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<version>1.18.30</version>
+		</dependency>
+
+	</dependencies>
 </project>
