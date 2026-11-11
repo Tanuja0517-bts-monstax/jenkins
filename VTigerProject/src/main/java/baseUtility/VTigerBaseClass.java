@@ -1,6 +1,5 @@
 package baseUtility;
 
-import java.sql.SQLException;
 import java.time.Duration;
 
 import org.openqa.selenium.By;
@@ -17,6 +16,7 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 
@@ -25,6 +25,7 @@ import genericUtilities.Reading_WritingDataFromDatabase;
 import genericUtilities.ThreadLocalClass;
 import vTigerPOMPages.LogInPage;
 
+@Listeners(genericUtilities.ListenerImplementation1.class)
 public class VTigerBaseClass {
 	public Reading_WritingDataFromDatabase database= new Reading_WritingDataFromDatabase();
 	public WebDriver driver=null;
@@ -35,7 +36,7 @@ public class VTigerBaseClass {
 	public void beforeSuite() throws Exception {
 		//Database Connection
 		System.out.println("BS");
-		database.getConnection("jdbc:mysql://49.249.28.218:3333/ninza_hrm", "root", "root");
+		database.getConnection("jdbc:mysql://49.249.29.4:3333/ninza_hrm", "root", "root");
 	}
 	
 	@Parameters("browser")
@@ -49,7 +50,7 @@ public class VTigerBaseClass {
 			driver=new EdgeDriver();
 		else if(browser.equalsIgnoreCase("firefox"))
 			driver=new FirefoxDriver();
-		
+	
 		driver.manage().window().maximize();
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
 		ThreadLocalClass.setWebDriver(driver);
@@ -62,12 +63,13 @@ public class VTigerBaseClass {
 		driver.get("http://localhost:8888/index.php");
 	}
 	
+	@Parameters({"username","password"})
 	@BeforeMethod
-	public void beforeMethod() {
+	public void beforeMethod(@Optional("admin")String un,@Optional("admin")String pwd) {
 		//Login to application
 		System.out.println("BM");
 		lp=new LogInPage(driver);
-		lp.loginToVtiger("admin", "admin");
+		lp.loginToVtiger(un, pwd);
 	}
 	
 	@AfterMethod

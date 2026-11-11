@@ -1,7 +1,8 @@
 package testCases;
 
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
-
+@Listeners(genericUtilities.ListenerImplementation.class)
 public class Parameters {
 	@Test(groups = "SS")
 	public void do_Prarameterization() {

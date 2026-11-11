@@ -29,8 +29,8 @@ import org.openqa.selenium.WindowType;
 import org.openqa.selenium.interactions.Sequence;
 import org.openqa.selenium.support.events.WebDriverListener;
 
-public class WebDriverListenerImpClass implements WebDriverListener{
-	 @Override
+public class WebDriverListenerImpClass {// implements WebDriverListener{
+	/* @Override
 	    public void beforeClick(WebElement element) {
 	        System.out.println("Before clicking on: " + element);
 	    }
@@ -827,6 +827,6 @@ public class WebDriverListenerImpClass implements WebDriverListener{
 					e1.printStackTrace();
 				}
 	        }
-	    }
+	    }*/
 }
 

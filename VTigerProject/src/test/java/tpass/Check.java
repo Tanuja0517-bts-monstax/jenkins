@@ -1,5 +1,9 @@
 package tpass;
 
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.FindBy;
 import org.testng.annotations.Test;
 
 public class Check {
@@ -23,5 +27,7 @@ public class Check {
 	@Test
 	public void method4() {
 		System.out.println("M4");
+//		WebDriver d = new ChromeDriver();
+//		ChromeDriver cd = (ChromeDriver) d;
 	}
 }

@@ -3,11 +3,19 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="tpass.FlipkartMultipleWindow_Test">
+      <class name="vtiger.CreateOrganization_Test">
         <methods>
-          <include name="addToCart_Test"/>
+          <include name="afterSuite"/>
+          <include name="beforeTest"/>
+          <include name="afterMethod"/>
+          <include name="afterClass"/>
+          <include name="afterTest"/>
+          <include name="beforeSuite"/>
+          <include name="beforeMethod"/>
+          <include name="beforeClass"/>
+          <include name="createOrgWithIndustyType_Test"/>
         </methods>
-      </class> <!-- tpass.FlipkartMultipleWindow_Test -->
+      </class> <!-- vtiger.CreateOrganization_Test -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

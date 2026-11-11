@@ -5,10 +5,11 @@ import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import genericUtilities.Reading_WritingDataFrom_ToExcelFile;
-
+@Listeners(genericUtilities.ListenerImplementation.class)
 public class VtigerCreateCampain_Test {
 	@Test
 	public void createCampain_Test() throws Exception {

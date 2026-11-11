@@ -1,14 +1,20 @@
 package vtiger;
 
+import java.io.IOException;
+
 import org.openqa.selenium.By;
+import org.testng.Assert;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import baseUtility.VTigerBaseClass;
 import genericUtilities.ThreadLocalClass;
 
+//@Listeners(genericUtilities.ListenerImplementation1.class)
 public class CreateOrganization_Test extends VTigerBaseClass{
-	@Test
-	public void createOrg_Test() {
+	@Test(priority = -10,groups="Smoke")
+	public void createOrg_Test()  throws IOException{
+		
 		ThreadLocalClass.getWebDiver().findElement(By.linkText("Organizations")).click();
 		ThreadLocalClass.getWebDiver().findElement(By.xpath("//img[@src='themes/softed/images/btnL3Add.gif']")).click();
 		ThreadLocalClass.getWebDiver().findElement(By.name("accountname")).sendKeys("ShivSakti_"+ju.generateRandomNumber());
@@ -17,7 +23,7 @@ public class CreateOrganization_Test extends VTigerBaseClass{
 		System.out.println("Byee");
 	}
 	
-	@Test
+	@Test(priority = 2)
 	public void createOrgWithPhno_Test () {
 		ThreadLocalClass.getWebDiver().findElement(By.linkText("Organizations")).click();
 		ThreadLocalClass.getWebDiver().findElement(By.xpath("//img[@src='themes/softed/images/btnL3Add.gif']")).click();
@@ -29,7 +35,6 @@ public class CreateOrganization_Test extends VTigerBaseClass{
 	
 	@Test
 	public void createOrgWithIndustyType_Test() {
-		
-		
+		Assert.fail();
 	}
 }

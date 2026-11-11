@@ -1,12 +1,9 @@
 package testCases;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.WebDriver;
 import org.testng.Reporter;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import com.aventstack.extentreports.Status;
-import com.mysql.cj.x.protobuf.MysqlxExpect.Open.Condition.Key;
 
 import POMPages.CreateOrganizationPage;
 import POMPages.HomePage;
@@ -19,7 +16,7 @@ public class TC01_CreateOrganization_Test extends BaseTest{
 	HomePage hp=null;
 	JavaUtility ju=null;
 
-	@Test(groups = "Smoke")
+	@Test(groups = "Smoke", timeOut = 10000)
 	public void creatingOrg_Test() {
 		Reporter.log("creatingOrg_Test method of TC01_CreateOrganization_Test class", true);
 		hp=new HomePage(driver);

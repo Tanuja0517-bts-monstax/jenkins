@@ -7,6 +7,8 @@ import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.interactions.Actions;
 import org.testng.Reporter;
 import org.testng.annotations.AfterClass;
@@ -15,6 +17,8 @@ import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeSuite;
+import org.testng.annotations.Optional;
+import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 import com.aventstack.extentreports.ExtentReports;
@@ -32,7 +36,7 @@ public class BaseTest {
 	public static WebDriver sdriver=null;
 	public ReadingDataFromPropertiesFile read=new ReadingDataFromPropertiesFile();
 	
-	@BeforeSuite(groups = {"Smoke","Regression"})
+	@BeforeSuite( alwaysRun = true)
 	public void itsBeforeSuite() {
 		//ListenerImplementation.test.log(Status.INFO,"Before Suite Started");
 	}
@@ -42,13 +46,22 @@ public class BaseTest {
 		//ListenerImplementation.test.log(Status.INFO,"Before Class Started");
 	}
 	
+	@Parameters("browser")
 	@BeforeMethod(groups = {"Smoke","Regression"})
-	public void itsBeforeMethod() throws Exception {
+	public void itsBeforeMethod(@Optional("chrome")String browser) throws Exception {
 		//ListenerImplementation.test.log(Status.INFO,"Before Method Started");
-		driver=new ChromeDriver();
+		if(browser.equalsIgnoreCase("chrome"))
+			driver=new ChromeDriver();
+		else if(browser.equalsIgnoreCase("edge"))
+			driver = new EdgeDriver();
+		else if(browser.equalsIgnoreCase("firefox"))
+			driver = new FirefoxDriver();
+		
+		String url = read.readDataFromFile("url");
 		driver.manage().window().maximize();
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-		driver.get("https://demowebshop.tricentis.com/login");
+		
+		driver.get(url);
 		driver.findElement(By.id("Email")).sendKeys("sonawaletanuja55@gmail.com");
 		driver.findElement(By.id("Password")).sendKeys("Tanuja@0803");
 		driver.findElement(By.xpath("//input[@value='Log in']")).click();

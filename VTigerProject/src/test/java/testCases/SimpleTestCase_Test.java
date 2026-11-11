@@ -15,7 +15,7 @@ import genericUtilities.ListenerImplementation;
 @Listeners(genericUtilities.ListenerImplementation.class)
 public class SimpleTestCase_Test extends BaseTest{
 	WebDriver driver=null;
-	@Test(groups = "Smoke")
+	@Test(groups = "Smoke", retryAnalyzer = genericUtilities.RetryanalyserImp.class)
 	public void show_Test() {
 		//driver=new ChromeDriver();
 		//driver.get("https://demowebshop.tricentis.com/");

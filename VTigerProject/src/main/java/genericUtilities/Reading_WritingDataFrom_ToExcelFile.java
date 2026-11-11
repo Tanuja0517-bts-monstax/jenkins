@@ -14,10 +14,11 @@ public class Reading_WritingDataFrom_ToExcelFile {
 	Sheet sh;
 	FileInputStream fis;
 	
-	public void makeExcelSheetInReadMood(String sheetName) throws Exception {
-		fis=new FileInputStream("./src/test/resources/TestData.xlsx");
+	public Sheet makeExcelSheetInReadMood(String sheetName) throws Exception {
+		fis=new FileInputStream("./src/test/resources/"+sheetName+".xlsx");
 		wb=WorkbookFactory.create(fis);
 		sh=wb.getSheet(sheetName);
+		return sh;
 	}
 	
 	public String readingDataFromExcelFile(int row,int cell) throws EncryptedDocumentException, IOException {
@@ -26,22 +27,37 @@ public class Reading_WritingDataFrom_ToExcelFile {
 		
 	}
 	
-	public int getTotalNumberOfRows() {
+	public int getTotalNumberOfRows(String sheetName) throws Exception {
+		fis=new FileInputStream("./src/test/resources/"+sheetName+".xlsx");
+		wb=WorkbookFactory.create(fis);
+		sh=wb.getSheet(sheetName);
 		return sh.getPhysicalNumberOfRows();
 	}
 	
-	public int getTotalNumberOfColumns() {
+	public int getTotalNumberOfColumns(String sheetName) throws Exception {
+		fis=new FileInputStream("./src/test/resources/"+sheetName+".xlsx");
+		wb=WorkbookFactory.create(fis);
+		sh=wb.getSheet(sheetName);
 		return sh.getRow(0).getPhysicalNumberOfCells();
 	}
 	
-	public void writeDataInSheet(String sheet, String data,int row,int cell) throws Exception {
-		fis=new FileInputStream("./src/test/resources/TestData.xlsx");
+	public void writeDataInSheet(String filePath,String sheet, String data,int row,int cell) throws Exception {
+		fis=new FileInputStream("./src/test/resources/"+filePath+".xlsx");
 		wb=WorkbookFactory.create(fis);
 		
 		wb.getSheet(sheet).getRow(row).createCell(cell).setCellValue(data);
-		FileOutputStream fos=new FileOutputStream("");
+		FileOutputStream fos=new FileOutputStream("./src/test/resources/"+filePath+".xlsx");
 		wb.write(fos);
 		wb.close();
 	}
 	
+	public void createSheet(String filePath,String sheetName) throws Exception {
+		fis = new FileInputStream("./src/test/resources/"+filePath+".xlsx");
+		wb = WorkbookFactory.create(fis);
+		
+		wb.createSheet("sheetName");
+		FileOutputStream fos = new FileOutputStream("./src/test/resources/"+filePath+".xlsx");
+		wb.write(fos);
+		wb.close();
+	}
 }

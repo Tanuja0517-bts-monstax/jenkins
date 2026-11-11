@@ -13,6 +13,6 @@ public class ReadingDataFromJsonFile {
 		Object obj=parse.parse(new FileReader("./testData/LaunchingData.json"));
 		JSONObject jobj=(JSONObject)obj;
 		
-		return (String)jobj.get(key);
+		return (String) jobj.get(key);
 	}
 }

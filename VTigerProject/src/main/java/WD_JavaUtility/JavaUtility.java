@@ -18,18 +18,19 @@ public class JavaUtility {
 	}
 	public String getSystemDate() {
 		//Date date=new Date();
-		Date date=new Date();
+		Date date = new Date();
 		System.out.println(date);
 		String todaysDate=String.valueOf(date);
 		todaysDate=todaysDate.replace(' ', '_').replace(':', '_');
+		System.out.println(todaysDate);
 		return todaysDate;
 	}
 	
 	public String getSystemDateInFormat() {
 		Date date=new Date();
-		SimpleDateFormat sDate=new SimpleDateFormat("yyyy-mm-dd");
+		SimpleDateFormat sDate=new SimpleDateFormat("yyyy-MM-dd");
 		String newDate=sDate.format(date);
-		
+		System.out.println(newDate);
 		return newDate;
 	}
 	
@@ -46,7 +47,7 @@ public class JavaUtility {
 			cal.add(cal.DAY_OF_WEEK, diff);
 		else if(basedOn.equalsIgnoreCase("Year"))
 			cal.add(cal.DAY_OF_YEAR, diff);
-		
+
 		String dateReq=sDate.format(cal.getTime());
 		
 		return dateReq;
