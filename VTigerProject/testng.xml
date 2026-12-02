@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="TestScript_Suite">
+  <test thread-count="5" name="TS_Test1">
+  <parameter name="browser" value="chrome"></parameter>
+    <classes>
+      <class name="testCases.TestScriptt"/>
+    </classes>
+  </test> <!-- Test -->
+  
+   <test thread-count="5" name="TS_Test2">
+     <parameter name="browser" value="edge"></parameter>
+    <classes>
+      <class name="testCases.TestScriptt"/>
+    </classes>
+  </test> <!-- Test -->
+  
+   <test thread-count="5" name="TS_Test2">
+     <parameter name="browser" value="firefox"></parameter>
+    <classes>
+      <class name="testCases.TestScriptt"/>
+    </classes>
+  </test> <!-- Test -->
+</suite> <!-- TestScript_Suite -->
